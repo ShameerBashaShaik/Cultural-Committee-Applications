@@ -3,8 +3,8 @@ import Providers from "./providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Hostel Committee Applications",
-  description: "Apply to join the Hostel Committee. Verified institute sign-in required.",
+  title: "Cultural Committee Applications",
+  description: "Apply to join the Cultural Committee. Verified institute sign-in required.",
 };
 
 export default function RootLayout({
