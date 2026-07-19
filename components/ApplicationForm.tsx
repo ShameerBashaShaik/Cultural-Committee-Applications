@@ -68,19 +68,19 @@ function validate(values: FormState): Errors {
 
   if (!values.whyJoin.trim()) {
     errors.whyJoin = "This field is required.";
-  } else if (values.whyJoin.trim().length < 20) {
+  } else if (values.whyJoin.trim().length < 10) {
     errors.whyJoin = "Please write at least 20 characters.";
   }
 
   if (!values.commitments.trim()) {
     errors.commitments = "This field is required.";
-  } else if (values.commitments.trim().length < 20) {
+  } else if (values.commitments.trim().length < 10) {
     errors.commitments = "Please write at least 20 characters.";
   }
 
   if (!values.contributions.trim()) {
     errors.contributions = "This field is required.";
-  } else if (values.contributions.trim().length < 20) {
+  } else if (values.contributions.trim().length < 10) {
     errors.contributions = "Please write at least 20 characters.";
   }
 
