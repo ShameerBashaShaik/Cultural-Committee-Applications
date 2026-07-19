@@ -365,7 +365,7 @@ setTimeout(() => {
             />
 
             <TextAreaField
-              label="Why do you want to join the Hostel Committee?"
+              label="Why do you want to join the Cultural Committee?"
               name="whyJoin"
               required
               value={values.whyJoin}
@@ -385,7 +385,7 @@ setTimeout(() => {
             />
 
             <TextAreaField
-              label="What are your previous experiences of contribution to the student community of our institute?"
+              label="What are your previous experiences of contribution to the cultural clubs or student community of our institute?"
               name="contributions"
               required
               value={values.contributions}
