@@ -69,7 +69,7 @@ export default function TermsModal({
         <div className="px-6 sm:px-8 py-5 overflow-y-auto">
           <p className="text-[15px] text-navy-700 leading-relaxed">
             Please read the following terms carefully before applying to the
-            Hostel Committee.
+            Cultural Committee.
           </p>
           <ol className="mt-4 space-y-3">
             {TERMS.map((term, i) => (
