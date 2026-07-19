@@ -214,6 +214,13 @@ setTimeout(() => {
           <p className="text-slate-450">
             Signed in as <span className="font-medium text-navy-800">{email}</span>
           </p>
+          <button
+            type="button"
+            onClick={() => signOut({ callbackUrl: "/" })}
+            className="font-medium text-navy-700 underline underline-offset-2 hover:text-navy-900 transition-colors"
+          >
+            Sign out
+          </button>
         </div>
         {!statusModal.open && (
         <form
