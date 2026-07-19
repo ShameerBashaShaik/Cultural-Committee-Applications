@@ -9,22 +9,22 @@ const config: Config = {
     extend: {
       colors: {
         cream: {
-          50: "#FDFBF7",
-          100: "#FAF6EE",
-          200: "#F3ECDD",
+          50: "#FFFBF6",
+          100: "#FDF3EC",
+          200: "#F6DCC7",
         },
         navy: {
-          600: "#2B3654",
-          700: "#1F2942",
-          800: "#161D30",
-          900: "#0F1422",
+          600: "#4A4152",
+          700: "#3A3240",
+          800: "#2E2833",
+          900: "#231F27",
         },
         amber: {
-          400: "#E3A857",
-          500: "#D89440",
+          400: "#E8A94D",
+          500: "#D98F2E",
         },
         slate: {
-          450: "#5B6478",
+          450: "#8C7F82",
         },
       },
       fontFamily: {
@@ -32,8 +32,8 @@ const config: Config = {
         body: ["'Inter'", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        card: "0 1px 2px rgba(15, 20, 34, 0.04), 0 12px 32px -8px rgba(15, 20, 34, 0.12)",
-        modal: "0 20px 60px -12px rgba(15, 20, 34, 0.35)",
+        card: "0 2px 4px rgba(43, 31, 39, 0.05), 0 20px 44px -14px rgba(216, 146, 46, 0.22)",
+        modal: "0 26px 70px -16px rgba(35, 31, 39, 0.42), 0 0 0 1px rgba(255,255,255,0.55)",
       },
       keyframes: {
         "fade-in": {

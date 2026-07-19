@@ -2,27 +2,303 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --coral: #e4795c;
+  --coral-dark: #cf6248;
+  --gold: #e8a94d;
+  --gold-dark: #d98f2e;
+  --teal: #4fb3a3;
+  --blush-deep: #f8c9b4;
+  --selection-vivid:#f0a83a;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
+/* --- Main background: soft animated linear gradient --- */
+/* --- Main background: soft animated pastel linear gradient --- */
 body {
-  background-image: radial-gradient(
-      circle at 15% 0%,
-      rgba(43, 54, 84, 0.05),
-      transparent 45%
-    ),
-    radial-gradient(circle at 100% 10%, rgba(227, 168, 87, 0.08), transparent 40%);
-  background-attachment: fixed;
+  min-height: 100vh;
+  background-color: #fdf6e8;
+  background-image: linear-gradient(
+    120deg,
+    #fdf3d7 0%,
+    #fbe4dd 20%,
+    #f7d9e6 38%,
+    #e8d9f4 55%,
+    #d6e4f7 72%,
+    #d3f0e6 88%,
+    #fdf3d7 100%
+  );
+  background-size: 260% 260%;
+  animation: gradient-shift 22s ease-in-out infinite;
+  position: relative;
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 30%; }
+  50%  { background-position: 100% 70%; }
+  100% { background-position: 0% 30%; }
+}
+
+/* Soft ambient color blobs, purely decorative, subtler now */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.35;
+  will-change: transform;
+  animation: drift 20s ease-in-out infinite;
+}
+
+body::before {
+  top: -120px;
+  right: -100px;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, var(--blush-deep), transparent 70%);
+}
+
+body::after {
+  bottom: -140px;
+  left: -110px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(79, 179, 163, 0.4), transparent 70%);
+  animation-delay: -10s;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(24px, -18px) scale(1.07); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 169, 77, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(232, 169, 77, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -220% 0; }
+  100% { background-position: 220% 0; }
+}
+
+@keyframes button-gradient-flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 ::selection {
-  background: rgba(227, 168, 87, 0.35);
+  background: rgba(232, 169, 77, 0.35);
 }
 
-/* Visible keyboard focus ring, kept consistent across custom controls */
 .focus-ring {
   @apply outline-none ring-2 ring-offset-2 ring-navy-700/40 ring-offset-cream-50;
+}
+
+/* ---------------------------------------------------------------------
+   Enhancements layered onto the existing Tailwind utility classes
+   already used across the components — no component files touched.
+   --------------------------------------------------------------------- */
+
+/* Cards — subtle diagonal gradient instead of flat white, lift on hover */
+.bg-cream-50 {
+  background-image: linear-gradient(160deg, #fffefb 0%, #fff8f0 55%, #fdf1e2 100%);
+}
+
+.shadow-card,
+.shadow-modal {
+  position: relative;
+  transition: box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shadow-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.shadow-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px -12px rgba(216, 146, 46, 0.28),
+              0 18px 36px -18px rgba(43, 31, 39, 0.28);
+}
+
+.shadow-card::before,
+.shadow-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(232, 169, 77, 0.35), rgba(228, 121, 92, 0.15) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* -----------------------------------------------------------------
+   Primary buttons (Sign in, I Agree — Continue, Submit Application):
+   always-on gradient, slow flowing motion, shine sweep on hover,
+   confident lift + press feedback.
+   ----------------------------------------------------------------- */
+button.bg-navy-800:not(:disabled),
+button.bg-navy-700:not(:disabled) {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  background-color: transparent;
+  background-image: linear-gradient(
+    120deg,
+    var(--coral) 0%,
+    var(--gold) 45%,
+    var(--coral-dark) 100%
+  );
+  background-size: 240% 240%;
+  animation: button-gradient-flow 6s ease-in-out infinite;
+  box-shadow: 0 16px 34px -12px rgba(228, 121, 92, 0.5);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: 0.01em;
+}
+
+button.bg-navy-800:hover:not(:disabled),
+button.bg-navy-700:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.012);
+  box-shadow: 0 24px 48px -14px rgba(228, 121, 92, 0.6);
+}
+
+button.bg-navy-800:active:not(:disabled),
+button.bg-navy-700:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.99);
+}
+
+button.bg-navy-800:disabled,
+button.bg-navy-700:disabled {
+  background-image: linear-gradient(120deg, #d9cfc9, #e7ded7);
+  box-shadow: none;
+}
+
+/* Shine sweep across the button on hover */
+button.bg-navy-800:not(:disabled)::after,
+button.bg-navy-700:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  background-size: 220% 100%;
+  background-position: -220% 0;
+  pointer-events: none;
+}
+
+button.bg-navy-800:hover:not(:disabled)::after,
+button.bg-navy-700:hover:not(:disabled)::after {
+  animation: shimmer 1s ease;
+}
+
+/* -----------------------------------------------------------------
+   Gender / Year-of-study options: turn the plain radio + label
+   into elegant pill-shaped chips, no native radio circle.
+   Uses :has(), supported in all current browsers.
+   ----------------------------------------------------------------- */
+label:has(> input[type="radio"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(46, 40, 51, 0.14);
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(43, 31, 39, 0.04);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+label:has(> input[type="radio"]):hover {
+  transform: translateY(-1px);
+  border-color: rgba(207, 154, 92, 0.5);
+  background-color: #fffaf3;
+}
+
+label:has(> input[type="radio"]:checked) {
+  border-color: var(--selection-vivid);
+  background-color: var(--selection-vivid);
+  color: #ffffff !important;
+  box-shadow: 0 8px 18px -8px rgba(240, 168, 58, 0.5);
+  transform: translateY(-1px);
+}
+
+input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+input[type="radio"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #ffffff;
+  transform: scale(0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="radio"]:checked {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+
+/* Status dot — gentle pulse, like a status light */
+.bg-amber-500.rounded-full {
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+
+/* Italic accent word ("Applications") — warm gradient text */
+.italic.text-navy-600 {
+  background: linear-gradient(120deg, var(--coral), var(--gold) 55%, var(--teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% auto;
+}
+
+/* Eyebrow label pills — soft float */
+.bg-amber-400\/15 {
+  background-image: linear-gradient(135deg, rgba(232, 169, 77, 0.2), rgba(228, 121, 92, 0.15));
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Inputs — light gradient fill + warm focus glow */
+input[type="text"],
+textarea {
+  background-image: linear-gradient(160deg, #ffffff 0%, #fffaf4 100%);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  box-shadow: 0 0 0 4px rgba(232, 169, 77, 0.16);
+  transform: translateY(-1px);
 }
 
 @media (prefers-reduced-motion: reduce) {

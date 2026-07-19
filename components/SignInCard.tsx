@@ -11,7 +11,12 @@ export default function SignInCard({ authError }: { authError: boolean }) {
           <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
           Verified Access Only
         </span>
-
+        <div className="mt-4 flex items-center gap-3">
+          <img src="/logo.jpeg" alt="Student Gymkhana logo" className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover" />
+          <span className="text-lg sm:text-xl font-semibold tracking-[0.1em] text-navy-700 uppercase">
+            Student Gymkhana
+          </span>
+        </div>
         <h1 className="mt-5 font-serif text-[34px] sm:text-[38px] leading-[1.1] font-semibold text-navy-900">
           Hostel Committee
           <br />

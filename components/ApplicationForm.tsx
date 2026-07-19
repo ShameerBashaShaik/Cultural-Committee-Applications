@@ -226,15 +226,68 @@ setTimeout(() => {
               <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
               Application Form
             </span>
+            <div className="mt-4 flex items-center gap-3">
+          <img src="/logo.jpeg" alt="Student Gymkhana logo" className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover" />
+          <span className="text-lg sm:text-xl font-semibold tracking-[0.1em] text-navy-700 uppercase">
+            Student Gymkhana
+          </span>
+        </div>
             <h1 className="mt-4 font-serif text-[30px] sm:text-[36px] leading-[1.1] font-semibold text-navy-900">
               Hostel Committee <span className="italic text-navy-600">Applications</span>
             </h1>
-            <p className="mt-3 text-[15px] text-slate-450 leading-relaxed">
-              Fill out the form below to apply. All fields marked with{" "}
-              <span className="text-red-500">*</span> are required. Your verified email (
-              <span className="font-medium text-navy-800">{email}</span>) will be recorded with
-              your response.
-            </p>
+            <div className="mt-3 text-[15px] text-slate-450 leading-relaxed space-y-4">
+  <p>
+    <strong>Student Gymkhana</strong> operates through several extended
+    committees under each secretariat, with the{" "}
+    <strong>Hostel Committee</strong> being one of the most prominent and
+    impactful. We encourage students to actively contribute towards creating a
+    better, more inclusive, and well-managed hostel community.
+  </p>
+
+  <div>
+    <p className="font-semibold text-navy-800 mb-2">
+      As a Hostel Committee member, you will:
+    </p>
+
+    <ul className="list-disc list-inside space-y-1">
+      <li>Represent the interests and concerns of hostel students.</li>
+      <li>
+        Coordinate with the Hostel Office and wardens to address student issues.
+      </li>
+      <li>
+        Assist in maintaining discipline, cleanliness, and a positive hostel
+        environment.
+      </li>
+      <li>
+        Organize and support hostel activities, awareness drives, and community
+        initiatives.
+      </li>
+      <li>
+        Gather feedback from students and communicate it effectively to the
+        administration.
+      </li>
+      <li>
+        Help resolve day-to-day hostel concerns through constructive discussion
+        and teamwork.
+      </li>
+      <li>
+        Promote a safe, respectful, and collaborative living environment for
+        all students.
+      </li>
+      <li>
+        Work closely with the Student Gymkhana to improve hostel facilities and
+        student welfare.
+      </li>
+    </ul>
+  </div>
+
+  <p>
+    Fill out the form below to apply. All fields marked with{" "}
+    <span className="text-red-500">*</span> are required. Your verified email (
+    <span className="font-medium text-navy-800">{email}</span>) will be
+    recorded with your response.
+  </p>
+</div>
           </div>
 
           <div className="px-6 sm:px-10 py-8 space-y-7">
