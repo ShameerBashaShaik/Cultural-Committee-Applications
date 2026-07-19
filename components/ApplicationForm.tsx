@@ -69,19 +69,19 @@ function validate(values: FormState): Errors {
   if (!values.whyJoin.trim()) {
     errors.whyJoin = "This field is required.";
   } else if (values.whyJoin.trim().length < 10) {
-    errors.whyJoin = "Please write at least 20 characters.";
+    errors.whyJoin = "Please write at least 10 characters.";
   }
 
   if (!values.commitments.trim()) {
     errors.commitments = "This field is required.";
   } else if (values.commitments.trim().length < 10) {
-    errors.commitments = "Please write at least 20 characters.";
+    errors.commitments = "Please write at least 10 characters.";
   }
 
   if (!values.contributions.trim()) {
     errors.contributions = "This field is required.";
   } else if (values.contributions.trim().length < 10) {
-    errors.contributions = "Please write at least 20 characters.";
+    errors.contributions = "Please write at least 10 characters.";
   }
 
   return errors;
@@ -143,7 +143,7 @@ export default function ApplicationForm({
   try {
     // Check if this email has already submitted
     const response = await fetch(
-      "https://script.google.com/macros/s/AKfycby8n6XXK8yPsspO9FWHAgZr_FyPPqrNSsOgBkQo3JaAV5MndTPzV9z6Y7wTHAd2XW7AUA/exec?email=" +
+      "https://script.google.com/macros/s/AKfycbwwPVlfC7cHSzGNvPLX4hnnkmUoC37kDGo7g_PrpQAimygpB4rsyF4c6c7OeHgLAwiL/exec?email=" +
         encodeURIComponent(email)
     );
 
@@ -240,53 +240,45 @@ setTimeout(() => {
           </span>
         </div>
             <h1 className="mt-4 font-serif text-[30px] sm:text-[36px] leading-[1.1] font-semibold text-navy-900">
-              Hostel Committee <span className="italic text-navy-600">Applications</span>
+              Cultural Committee <span className="italic text-navy-600">Applications</span>
             </h1>
             <div className="mt-3 text-[15px] text-slate-450 leading-relaxed space-y-4">
   <p>
-    <strong>Student Gymkhana</strong> operates through several extended
-    committees under each secretariat, with the{" "}
-    <strong>Hostel Committee</strong> being one of the most prominent and
-    impactful. We encourage students to actively contribute towards creating a
-    better, more inclusive, and well-managed hostel community.
+  <strong>Student Gymkhana</strong> operates through several extended
+  committees under each secretariat, with the{" "}
+  <strong>Cultural Committee</strong> playing a vital role in enriching campus
+  life through diverse cultural activities and events. We encourage students to
+  actively contribute their creativity, enthusiasm, and teamwork to make our
+  campus a vibrant and inclusive community.
+</p>
+
+<div>
+  <p className="font-semibold text-navy-800 mb-2">
+    As a Cultural Committee member, you will:
   </p>
 
-  <div>
-    <p className="font-semibold text-navy-800 mb-2">
-      As a Hostel Committee member, you will:
-    </p>
-
-    <ul className="list-disc list-inside space-y-1">
-      <li>Represent the interests and concerns of hostel students.</li>
-      <li>
-        Coordinate with the Hostel Office and wardens to address student issues.
-      </li>
-      <li>
-        Assist in maintaining discipline, cleanliness, and a positive hostel
-        environment.
-      </li>
-      <li>
-        Organize and support hostel activities, awareness drives, and community
-        initiatives.
-      </li>
-      <li>
-        Gather feedback from students and communicate it effectively to the
-        administration.
-      </li>
-      <li>
-        Help resolve day-to-day hostel concerns through constructive discussion
-        and teamwork.
-      </li>
-      <li>
-        Promote a safe, respectful, and collaborative living environment for
-        all students.
-      </li>
-      <li>
-        Work closely with the Student Gymkhana to improve hostel facilities and
-        student welfare.
-      </li>
-    </ul>
-  </div>
+  <ul className="list-disc list-inside space-y-1">
+    <li>
+      Contribute to the planning and execution of cultural events and
+      initiatives throughout the academic year.
+    </li>
+    <li>
+      Coordinate with clubs, volunteers, and the student community to ensure
+      the smooth conduct of events.
+    </li>
+    <li>
+      Undertake responsibilities assigned during cultural events and committee
+      activities.
+    </li>
+    <li>
+      Encourage student participation and contribute innovative ideas to
+      enhance campus cultural life.
+    </li>
+    <li>
+      Promote teamwork, inclusivity, and professionalism within the committee.
+    </li>
+  </ul>
+</div>
 
   <p>
     Fill out the form below to apply. All fields marked with{" "}

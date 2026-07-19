@@ -7,7 +7,7 @@ const TERMS = [
   "Your institute email will be recorded with your response.",
   "Only one application per student will be considered.",
   "Selection decisions are final and non-negotiable.",
-  "By continuing, you agree to abide by all hostel and institute rules.",
+  "By continuing, you agree to abide by all institute rules.",
 ];
 
 export default function TermsModal({

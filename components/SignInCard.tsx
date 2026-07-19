@@ -18,7 +18,7 @@ export default function SignInCard({ authError }: { authError: boolean }) {
           </span>
         </div>
         <h1 className="mt-5 font-serif text-[34px] sm:text-[38px] leading-[1.1] font-semibold text-navy-900">
-          Hostel Committee
+          Cultural Committee
           <br />
           <span className="italic text-navy-600">Applications</span>
         </h1>

@@ -3,33 +3,30 @@
 @tailwind utilities;
 
 :root {
-  --coral: #e4795c;
-  --coral-dark: #cf6248;
-  --gold: #e8a94d;
-  --gold-dark: #d98f2e;
-  --teal: #4fb3a3;
-  --blush-deep: #f8c9b4;
-  --selection-vivid:#f0a83a;
+  --blue: #4f8fe0;
+  --blue-dark: #3a72c4;
+  --sky: #8ecae6;
+  --sky-dark: #6bb4d6;
+  --lavender: #b9c8f0;
+  --selection-vivid: #3f7fe0;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* --- Main background: soft animated linear gradient --- */
-/* --- Main background: soft animated pastel linear gradient --- */
+/* --- Main background: soft animated light-blue gradient --- */
 body {
   min-height: 100vh;
-  background-color: #fdf6e8;
+  background-color: #f4f9ff;
   background-image: linear-gradient(
     120deg,
-    #fdf3d7 0%,
-    #fbe4dd 20%,
-    #f7d9e6 38%,
-    #e8d9f4 55%,
-    #d6e4f7 72%,
-    #d3f0e6 88%,
-    #fdf3d7 100%
+    #f4f9ff 0%,
+    #e9f2fd 22%,
+    #dcebfb 42%,
+    #e1eefc 60%,
+    #eef5fd 78%,
+    #f4f9ff 100%
   );
   background-size: 260% 260%;
   animation: gradient-shift 22s ease-in-out infinite;
@@ -42,7 +39,7 @@ body {
   100% { background-position: 0% 30%; }
 }
 
-/* Soft ambient color blobs, purely decorative, subtler now */
+/* Soft ambient color blobs */
 body::before,
 body::after {
   content: "";
@@ -61,7 +58,7 @@ body::before {
   right: -100px;
   width: 380px;
   height: 380px;
-  background: radial-gradient(circle, var(--blush-deep), transparent 70%);
+  background: radial-gradient(circle, var(--sky), transparent 70%);
 }
 
 body::after {
@@ -69,7 +66,7 @@ body::after {
   left: -110px;
   width: 420px;
   height: 420px;
-  background: radial-gradient(circle, rgba(79, 179, 163, 0.4), transparent 70%);
+  background: radial-gradient(circle, var(--lavender), transparent 70%);
   animation-delay: -10s;
 }
 
@@ -84,8 +81,8 @@ body::after {
 }
 
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 169, 77, 0.35); }
-  50% { box-shadow: 0 0 0 8px rgba(232, 169, 77, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(79, 143, 224, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(79, 143, 224, 0); }
 }
 
 @keyframes shimmer {
@@ -100,21 +97,16 @@ body::after {
 }
 
 ::selection {
-  background: rgba(232, 169, 77, 0.35);
+  background: rgba(79, 143, 224, 0.28);
 }
 
 .focus-ring {
   @apply outline-none ring-2 ring-offset-2 ring-navy-700/40 ring-offset-cream-50;
 }
 
-/* ---------------------------------------------------------------------
-   Enhancements layered onto the existing Tailwind utility classes
-   already used across the components — no component files touched.
-   --------------------------------------------------------------------- */
-
-/* Cards — subtle diagonal gradient instead of flat white, lift on hover */
+/* Cards — soft blue-tinted gradient fill, lift on hover */
 .bg-cream-50 {
-  background-image: linear-gradient(160deg, #fffefb 0%, #fff8f0 55%, #fdf1e2 100%);
+  background-image: linear-gradient(160deg, #ffffff 0%, #f6fafe 55%, #eef5fd 100%);
 }
 
 .shadow-card,
@@ -131,8 +123,8 @@ body::after {
 
 .shadow-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 30px 60px -12px rgba(216, 146, 46, 0.28),
-              0 18px 36px -18px rgba(43, 31, 39, 0.28);
+  box-shadow: 0 30px 60px -12px rgba(79, 143, 224, 0.22),
+              0 18px 36px -18px rgba(31, 41, 55, 0.18);
 }
 
 .shadow-card::before,
@@ -142,18 +134,14 @@ body::after {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(232, 169, 77, 0.35), rgba(228, 121, 92, 0.15) 40%, transparent 70%);
+  background: linear-gradient(135deg, rgba(79, 143, 224, 0.3), rgba(142, 202, 230, 0.16) 40%, transparent 70%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
 }
 
-/* -----------------------------------------------------------------
-   Primary buttons (Sign in, I Agree — Continue, Submit Application):
-   always-on gradient, slow flowing motion, shine sweep on hover,
-   confident lift + press feedback.
-   ----------------------------------------------------------------- */
+/* Primary buttons — blue-sky gradient flow, shine sweep, lift */
 button.bg-navy-800:not(:disabled),
 button.bg-navy-700:not(:disabled) {
   position: relative;
@@ -162,13 +150,13 @@ button.bg-navy-700:not(:disabled) {
   background-color: transparent;
   background-image: linear-gradient(
     120deg,
-    var(--coral) 0%,
-    var(--gold) 45%,
-    var(--coral-dark) 100%
+    var(--blue-dark) 0%,
+    var(--sky-dark) 50%,
+    var(--blue-dark) 100%
   );
   background-size: 240% 240%;
-  animation: button-gradient-flow 6s ease-in-out infinite;
-  box-shadow: 0 16px 34px -12px rgba(228, 121, 92, 0.5);
+  animation: button-gradient-flow 7s ease-in-out infinite;
+  box-shadow: 0 14px 30px -12px rgba(58, 114, 196, 0.45);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   letter-spacing: 0.01em;
@@ -177,7 +165,7 @@ button.bg-navy-700:not(:disabled) {
 button.bg-navy-800:hover:not(:disabled),
 button.bg-navy-700:hover:not(:disabled) {
   transform: translateY(-3px) scale(1.012);
-  box-shadow: 0 24px 48px -14px rgba(228, 121, 92, 0.6);
+  box-shadow: 0 22px 44px -14px rgba(58, 114, 196, 0.52);
 }
 
 button.bg-navy-800:active:not(:disabled),
@@ -187,17 +175,16 @@ button.bg-navy-700:active:not(:disabled) {
 
 button.bg-navy-800:disabled,
 button.bg-navy-700:disabled {
-  background-image: linear-gradient(120deg, #d9cfc9, #e7ded7);
+  background-image: linear-gradient(120deg, #d5dce6, #e6ecf3);
   box-shadow: none;
 }
 
-/* Shine sweep across the button on hover */
 button.bg-navy-800:not(:disabled)::after,
 button.bg-navy-700:not(:disabled)::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.4) 50%, transparent 80%);
   background-size: 220% 100%;
   background-position: -220% 0;
   pointer-events: none;
@@ -208,20 +195,16 @@ button.bg-navy-700:hover:not(:disabled)::after {
   animation: shimmer 1s ease;
 }
 
-/* -----------------------------------------------------------------
-   Gender / Year-of-study options: turn the plain radio + label
-   into elegant pill-shaped chips, no native radio circle.
-   Uses :has(), supported in all current browsers.
-   ----------------------------------------------------------------- */
+/* Radio option chips — card-style, blue selected state */
 label:has(> input[type="radio"]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.5rem;
   border-radius: 12px;
-  border: 1.5px solid rgba(46, 40, 51, 0.14);
+  border: 1.5px solid rgba(31, 41, 55, 0.12);
   background-color: #ffffff;
-  box-shadow: 0 1px 2px rgba(43, 31, 39, 0.04);
+  box-shadow: 0 1px 2px rgba(31, 41, 55, 0.04);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   font-weight: 500;
@@ -229,15 +212,15 @@ label:has(> input[type="radio"]) {
 
 label:has(> input[type="radio"]):hover {
   transform: translateY(-1px);
-  border-color: rgba(207, 154, 92, 0.5);
-  background-color: #fffaf3;
+  border-color: rgba(79, 143, 224, 0.5);
+  background-color: #f4f9ff;
 }
 
 label:has(> input[type="radio"]:checked) {
   border-color: var(--selection-vivid);
   background-color: var(--selection-vivid);
   color: #ffffff !important;
-  box-shadow: 0 8px 18px -8px rgba(240, 168, 58, 0.5);
+  box-shadow: 0 8px 18px -8px rgba(63, 127, 224, 0.5);
   transform: translateY(-1px);
 }
 
@@ -249,62 +232,48 @@ input[type="radio"] {
   height: 0;
 }
 
-input[type="radio"]::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: #ffffff;
-  transform: scale(0);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-input[type="radio"]:checked {
-  border-color: rgba(255, 255, 255, 0.9);
-  background: rgba(255, 255, 255, 0.22);
-}
-
-input[type="radio"]:checked::before {
-  transform: scale(1);
-}
-
-/* Status dot — gentle pulse, like a status light */
+/* Status dot pulse */
 .bg-amber-500.rounded-full {
-  animation: glow-pulse 2.4s ease-in-out infinite;
+  animation: glow-pulse 2.6s ease-in-out infinite;
+  background-color: var(--blue) !important;
 }
 
-/* Italic accent word ("Applications") — warm gradient text */
+/* Italic accent word — blue gradient text */
 .italic.text-navy-600 {
-  background: linear-gradient(120deg, var(--coral), var(--gold) 55%, var(--teal));
+  background: linear-gradient(120deg, var(--blue-dark), var(--sky) 60%, var(--lavender));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   background-size: 200% auto;
 }
 
-/* Eyebrow label pills — soft float */
+/* Eyebrow label pills */
 .bg-amber-400\/15 {
-  background-image: linear-gradient(135deg, rgba(232, 169, 77, 0.2), rgba(228, 121, 92, 0.15));
+  background-image: linear-gradient(135deg, rgba(79, 143, 224, 0.16), rgba(142, 202, 230, 0.16));
   animation: float 5s ease-in-out infinite;
 }
 
-/* Inputs — light gradient fill + warm focus glow */
+.text-amber-500 {
+  color: var(--blue-dark) !important;
+}
+
+/* Inputs + dropdown — light gradient fill, blue focus glow */
 input[type="text"],
-textarea {
-  background-image: linear-gradient(160deg, #ffffff 0%, #fffaf4 100%);
+textarea,
+select {
+  background-image: linear-gradient(160deg, #ffffff 0%, #f7fbff 100%);
   transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
 }
 
 input[type="text"]:focus,
-textarea:focus {
-  box-shadow: 0 0 0 4px rgba(232, 169, 77, 0.16);
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 4px rgba(79, 143, 224, 0.16);
   transform: translateY(-1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
